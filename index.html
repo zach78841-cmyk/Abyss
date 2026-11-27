@@ -147,7 +147,9 @@ h2{font-family:'Silkscreen',monospace;font-weight:700;font-size:clamp(16px,4.4vm
 @keyframes tg{50%{text-shadow:0 0 26px #c07bff,0 0 60px #7a2aff,4px 4px 0 #2a0a3a,6px 6px 0 #000}}
 .sub{font-family:'Silkscreen',monospace;font-weight:700;letter-spacing:4px;font-size:clamp(11px,3vmin,15px);color:#7fb8ff;margin-top:10px;text-shadow:0 0 8px #3d7bff}
 .tag{font-size:clamp(12px,3.2vmin,16px);color:#b9a6e0;margin-top:12px;max-width:340px;line-height:1.4}
-.mcol{width:min(260px,40vw);margin-right:4vw}
+.mcol{width:min(300px,44vw);margin-right:4vw}
+.playRow{gap:8px}.playRow .b.big{font-size:15px;letter-spacing:1px;padding-left:6px;padding-right:6px;line-height:1.25}
+#bPlay{flex:1.2}#bEndless{flex:1;border-color:#c45aff;color:#ecdcff;background:linear-gradient(#3a1660,#1a0830);box-shadow:0 3px 0 #000,0 0 14px #9a3aff77,inset 0 1px 0 #c47bff}
 .iconRow .iconB{display:flex;align-items:center;justify-content:center;padding:7px 0}.iconB svg{filter:drop-shadow(0 0 5px currentColor) drop-shadow(1px 1px 0 #000)}#bAch svg{color:#ffd34a}#bSettings svg{color:#a45cff}
 .iconB:active svg{transform:scale(.9)}
 #bSettings:active svg{transform:rotate(60deg) scale(.9)}
@@ -316,7 +318,7 @@ body.kb .cbtn small{font-size:9px}
     <div class="tag">Descend into the cursed depths. Slay the three demon lords. Seal the Abyss.</div>
   </div>
   <div class="mcol">
-    <button class="b big" id="bPlay">⚔ BEGIN RUN</button>
+    <div class="row playRow"><button class="b big" id="bPlay">⚔ BEGIN RUN</button><button class="b big" id="bEndless">∞ ENDLESS</button></div>
     <button class="b" id="bArmory">ARMORY</button>
     <button class="b" id="bShrine">SPIRIT SHRINE</button>
     <button class="b" id="bColl" style="border-color:#ffd34a;color:#fff3c0;white-space:nowrap">✦ SHINY COLLECTION</button>
@@ -425,7 +427,7 @@ body.kb .cbtn small{font-size:9px}
   <div><b>Rooms</b> — clear monsters to open the gates. <span style="color:#ffd34a">Gold</span> = treasure, <span style="color:#c07bff">purple</span> = cursed altar (trade max hearts for power), <span style="color:#3affd0">teal</span> = Tanuki shop (spend souls on healing & relics), <span style="color:#ff4a6a">red</span> = boss.</div>
   <div><b>👑 Elite monsters</b> wear a crown with a kanji: <span style="color:#5ab4ff">盾 Shielded</span>, <span style="color:#ff8a2a">爆 Explosive</span> (run when it dies!), <span style="color:#3aff9a">疾 Swift</span>, <span style="color:#c45aff">幻 Phantom</span>, <span style="color:#ffd34a">分 Splitting</span>. Tougher, but drop double souls.</div>
   <div><b>✦ Shiny monsters</b> glow in rare colors (Jade → Prism). Slay them to fill your Shiny Collection and unlock skins at 10, 50 and 100 (Prism only needs 5, 25 and 50).</div>
-  <div><b>∞ Endless</b> — beat the Akuma Shogun and choose <b>DESCEND DEEPER</b> to keep going. The three realms return darker and deadlier every floor, with bigger soul rewards. How deep can you go?</div>
+  <div><b>∞ Endless</b> — pick <b>∞ ENDLESS RUN</b> on the title screen, or beat the Akuma Shogun and choose <b>∞ DEEPER</b> to keep going. The three realms return darker and deadlier every floor, with bigger soul rewards. How deep can you go?</div>
   <div><b>Souls</b> are kept forever — spend them on new weapons and blessings.</div>
   <button class="b" id="helpBack" style="max-width:240px;margin:10px auto 0">BACK</button>
 </div></div>
@@ -454,7 +456,7 @@ body.kb .cbtn small{font-size:9px}
   <button class="b" id="shopLeave" style="max-width:240px;margin:10px auto 0">LEAVE SHOP</button>
 </div></div>
 <div id="mDiff" class="menu dim hidden"><div class="panel" style="width:min(760px,98vw)">
-  <h2>CHOOSE DIFFICULTY</h2>
+  <h2 id="diffTitle">CHOOSE DIFFICULTY</h2>
   <div class="cards" id="diffCards"></div>
   <div class="row" style="width:100%;max-width:620px;margin:10px auto 0;align-self:center"><button class="b" id="diffBack">BACK</button><button class="b" id="diffTutBtn" style="border-color:#ffd34a;color:#fff3c0;position:relative">📜 TUTORIAL<span id="diffTut" class="newTag">NEW? +50</span></button><button class="b big" id="diffGo">⚔ BEGIN</button></div>
 </div></div>
@@ -916,17 +918,18 @@ function makePlayer(){
     atk:null,combo:-1,comboT:0,atkCd:0,buffer:false,flags:{},walkT:0,spin:0,spinTick:0,dash:null,shadowT:0,dead:false,trail:[],scarf:0}
 }
 function newRun(){hide('tut');tut=null;cmb.n=0;cmb.t=0;cmb.rank=-1;updCombo(true);
-  run={floor:1,kills:0,souls:0,soulFrac:0,time:0,relics:[],shinies:0,diff:DIFFS[save.diff]?save.diff:'medium'};
+  run={floor:1,kills:0,souls:0,soulFrac:0,time:0,relics:[],shinies:0,diff:DIFFS[save.diff]?save.diff:'medium',endless:endlessPick};
   save.runs++;persist();
   player=makePlayer();genFloor();enterRoom(run.start,null);
   state='play';showHud(true);updHud(true);
-  banner('FLOOR 1',THEMES[0].name,'#7f8cff');
+  banner(run.endless?'∞ FLOOR 1':'FLOOR 1',THEMES[0].name,run.endless?'#c45aff':'#7f8cff');
+  if(run.endless)setTimeout(()=>toast('∞ ENDLESS RUN — no end at the Shogun. The realms loop deeper and deadlier. How far can you go?',4),2700);
   if(!save.helped){save.helped=true;persist();setTimeout(()=>toast(save.controls==='keyboard'?`WASD: move · Left Click: slash (hold to combo, aims at cursor) · ${keyName(save.binds.dodge[0])}: dodge · ${keyName(save.binds.skill[0])}: skill · ${keyName(save.binds.pause[0])}: pause`:'Left side: move · 斬 slash (hold to combo) · 避 dodge · 技 skill when charged',6),2600)}
 }
 function nextFloor(){
   run.floor++;if(run.floor>save.best){save.best=run.floor;persist()}
   if(run.endless){const rec=run.floor>(save.bestDepth||0);if(rec){save.bestDepth=run.floor;persist()}if(run.floor>=5)ach('endless5');if(run.floor>=10)ach('endless10');
-    setTimeout(()=>toast((rec&&run.floor>4?'✦ NEW DEPTH RECORD! ':'')+'Endless depth '+run.floor+' — enemies and bosses grow stronger.',3),2700)}
+    if(run.floor>3)setTimeout(()=>toast((rec&&run.floor>4?'✦ NEW DEPTH RECORD! ':'')+'Endless depth '+run.floor+' — enemies and bosses grow stronger.',3),2700)}
   pillarCache={};genFloor();enterRoom(run.start,null);
   banner((run.endless?'∞ ':'')+'FLOOR '+run.floor,TH().name,run.endless?'#c45aff':TH().acc);updHud(true);
 }
@@ -1368,6 +1371,7 @@ function bossGone(){const b=boss;b.dead=true;if(b.type==='bones')ach('bones');if
   if(run.floor>=3&&!run.endless){setTimeout(()=>{if(state==='play')victory()},2200);return}
   props.push({kind:'chest',x:RPW/2,y:RPH/2+20,r:7,hoff:5,open:false,boss:true});
   props.push({kind:'portal',x:RPW/2,y:72,r:14,t:0});
+  if(run.endless&&run.floor===3){banner('THE SHOGUN FALLS','But the Abyss runs deeper…','#c45aff');sfx.relic()}
   toast('The way down opens. Claim your reward, then enter the portal.',3.5);
 }
 
@@ -1995,7 +1999,7 @@ function startGame(){
   const f=$('fade');f.style.opacity=1;setTimeout(()=>{newRun();f.style.opacity=0},300);
 }
 function pauseGame(){if(state!=='play')return;state='pause';releaseAll();
-  $('pauseInfo').innerHTML=`<span style="color:${D().c}">${D().jp} ${D().n}</span> · Floor ${run.floor} (${TH().name}) · ${WEAPONS[save.weapon].name} · Kills ${run.kills} · ✦ ${run.shinies||0} · Souls +${run.souls}`;
+  $('pauseInfo').innerHTML=`<span style="color:${D().c}">${D().jp} ${D().n}</span> · ${run.endless?'∞ ':''}Floor ${run.floor} (${TH().name}) · ${WEAPONS[save.weapon].name} · Kills ${run.kills} · ✦ ${run.shinies||0} · Souls +${run.souls}`;
   $('pauseRelics').innerHTML=run.relics.length?run.relics.map(id=>{const r=RELICS.find(q=>q.id===id)||CURSED.find(q=>q.id===id);return`<div class="rIco" title="${r.n}" style="color:${r.c};border-color:${r.c};width:auto;padding:0 4px;font-size:11px">${r.k} ${r.n}</div>`}).join(''):'<span style="font-size:11px;opacity:.6">No relics yet</span>';
   $('pSound').textContent='SOUND: '+(save.sfx?'ON':'OFF');show('mPause')}
 function resumeGame(){hide('mPause');state='play';last=performance.now()}
@@ -2041,7 +2045,11 @@ function renderDiff(){$('diffTut').classList.toggle('hidden',!!save.tutorialDone
     const w=(save.winsBy||{})[k]||0;
     c.innerHTML=`<div class="dk">${d.jp}</div><div class="nm" style="color:${d.c}">${d.n}</div><ul>${d.lines.map(l=>`<li>${l}</li>`).join('')}</ul><div class="dw">${w?'🏆 Won ×'+w:'Not beaten yet'}</div>`;
     c.addEventListener('click',()=>{sfx.ui();save.diff=k;persist();renderDiff()});box.appendChild(c)}}
-bind('bPlay',()=>{hide('mMain');if(!DIFFS[save.diff])save.diff='medium';renderDiff();show('mDiff')});
+let endlessPick=false;
+function openDiff(endless){endlessPick=endless;hide('mMain');if(!DIFFS[save.diff])save.diff='medium';renderDiff();
+  $('diffTitle').innerHTML=endless?'<span style="color:#c47bff">∞ ENDLESS</span> · CHOOSE DIFFICULTY':'CHOOSE DIFFICULTY';show('mDiff')}
+bind('bPlay',()=>openDiff(false));
+bind('bEndless',()=>openDiff(true));
 bind('diffBack',()=>{hide('mDiff');show('mMain');refreshMain()});
 bind('diffGo',()=>{hide('mDiff');startGame()});
 bind('bArmory',()=>{hide('mMain');renderArmory();show('mArmory')});bind('armBack',()=>{hide('mArmory');show('mMain');refreshMain()});
