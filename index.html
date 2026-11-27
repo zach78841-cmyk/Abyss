@@ -247,7 +247,18 @@ body.kb .cbtn small{font-size:9px}
 @media (orientation:portrait){#rotate{display:flex}}
 #errBox{position:fixed;left:8px;bottom:8px;z-index:200;max-width:70vw;background:#2a0010ee;border:1px solid #ff3a5a;color:#ffd0d8;font:11px/1.35 monospace;padding:6px 8px;border-radius:4px}#errBox small{display:block;opacity:.7}
 #mDiff .panel,#mChoice .panel,#mShop .panel{display:flex;flex-direction:column}
-#mOver .panel{display:flex;flex-direction:column}#overStats{min-height:0;flex:1 1 auto;overflow-y:auto;touch-action:pan-y}#mOver .row,#oDeeperTxt{flex:none}
+#mOver .panel{display:flex;flex-direction:column}
+#bDaily{display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 0;border-color:#3affd0;color:#d0fff2;font-size:12px;letter-spacing:1px;position:relative}
+#bDaily .dk{font-family:'DotGothic16',serif;font-size:18px;color:#3affd0;text-shadow:0 0 8px #3affd0}
+#bDaily.new::after{content:'';position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:#3affd0;box-shadow:0 0 8px #3affd0;animation:rdy 1.2s infinite}
+.dMod{display:flex;align-items:center;gap:12px;background:#08161a;border:2px solid #3affd0;border-radius:6px;padding:10px 12px;box-shadow:0 0 14px #3affd033;margin:4px 0 8px}
+.dMod .kan{color:#3affd0;border-color:#3affd0;flex:none;margin:0}
+.dMod .mn{font-family:'Silkscreen',monospace;font-weight:700;font-size:15px;letter-spacing:1px;color:#fff}
+.dMod .md{font-size:12px;color:#bff5e6;margin-top:2px}
+.dRules{font-size:12px;line-height:1.55;color:#c4b4e6;text-align:center}
+.dRules b{color:#3affd0;font-weight:normal}
+#dStatus{font-size:13px;text-align:center;margin:8px 0 2px;line-height:1.5}
+@media (max-height:420px){.dMod{padding:6px 10px;margin:2px 0 4px}.dRules{font-size:11px;line-height:1.4}#dStatus{margin:4px 0 0;font-size:12px}}#overStats{min-height:0;flex:1 1 auto;overflow-y:auto;touch-action:pan-y}#mOver .row,#oDeeperTxt{flex:none}
 #diffCards,#choiceCards,#shopCards{min-height:0;flex:1 1 auto;overflow-y:auto}
 #mDiff .row,#mShop #shopLeave{flex:none}
 @media (max-height:360px){
@@ -322,7 +333,7 @@ body.kb .cbtn small{font-size:9px}
     <button class="b" id="bArmory">ARMORY</button>
     <button class="b" id="bShrine">SPIRIT SHRINE</button>
     <button class="b" id="bColl" style="border-color:#ffd34a;color:#fff3c0;white-space:nowrap">✦ SHINY COLLECTION</button>
-    <div class="row iconRow"><button class="b iconB" id="bAch" title="Trophies" aria-label="Trophies" style="border-color:#ffd34a"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#ffd34a" d="M7 3h10v2h3v3c0 2.5-1.8 4.3-4.2 4.8A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 8.2 12.8C5.8 12.3 4 10.5 4 8V5h3V3zm0 4H6v1c0 1.3.8 2.4 1.9 2.8A5 5 0 0 1 7 8V7zm10 0v1c0 1-.3 2-.9 2.8C17.2 10.4 18 9.3 18 8V7h-1z"/><path fill="#fff6c8" d="M9 5h2v6H9z" opacity=".55"/></svg></button><button class="b iconB" id="bSettings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#cdb8ff" d="M10.3 2h3.4l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.7 2.9-2 1.7c.1.6.1 1.3 0 1.9l2 1.7-1.7 2.9-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-3.4l-.5-2.6c-.6-.2-1.2-.5-1.7-.9l-2.5.9-1.7-2.9 2-1.7a6 6 0 0 1 0-1.9l-2-1.7 1.7-2.9 2.5.9c.5-.4 1.1-.7 1.7-.9L10.3 2zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" transform="translate(0 1)"/></svg></button></div>
+    <div class="row iconRow"><button class="b iconB" id="bAch" title="Trophies" aria-label="Trophies" style="border-color:#ffd34a"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#ffd34a" d="M7 3h10v2h3v3c0 2.5-1.8 4.3-4.2 4.8A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 8.2 12.8C5.8 12.3 4 10.5 4 8V5h3V3zm0 4H6v1c0 1.3.8 2.4 1.9 2.8A5 5 0 0 1 7 8V7zm10 0v1c0 1-.3 2-.9 2.8C17.2 10.4 18 9.3 18 8V7h-1z"/><path fill="#fff6c8" d="M9 5h2v6H9z" opacity=".55"/></svg></button><button class="b iconB" id="bDaily" title="Daily Challenge" aria-label="Daily Challenge"><span class="dk">日</span>DAILY</button><button class="b iconB" id="bSettings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#cdb8ff" d="M10.3 2h3.4l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.7 2.9-2 1.7c.1.6.1 1.3 0 1.9l2 1.7-1.7 2.9-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-3.4l-.5-2.6c-.6-.2-1.2-.5-1.7-.9l-2.5.9-1.7-2.9 2-1.7a6 6 0 0 1 0-1.9l-2-1.7 1.7-2.9 2.5.9c.5-.4 1.1-.7 1.7-.9L10.3 2zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" transform="translate(0 1)"/></svg></button></div>
     <div class="mstats" id="mStats"></div>
   </div>
 </div>
@@ -359,6 +370,7 @@ body.kb .cbtn small{font-size:9px}
     <button class="ab" data-a="shiny0">ALL SHINIES = 0</button>
     <button class="ab" data-a="achAll">ALL ACHIEVEMENTS</button>
     <button class="ab" data-a="ach0">RESET ACHIEVEMENTS</button>
+    <button class="ab" data-a="daily0">RESET TODAY'S DAILY</button>
   </div>
   <div class="arow"><span>Shiny color:</span><select id="aColor"></select><button class="ab sm" data-a="shinyAdd10">+10</button><button class="ab sm" data-a="shinySet100">=100</button><button class="ab sm" data-a="shinySet0">=0</button></div>
   <div class="asec">CHEATS</div>
@@ -428,6 +440,7 @@ body.kb .cbtn small{font-size:9px}
   <div><b>👑 Elite monsters</b> wear a crown with a kanji: <span style="color:#5ab4ff">盾 Shielded</span>, <span style="color:#ff8a2a">爆 Explosive</span> (run when it dies!), <span style="color:#3aff9a">疾 Swift</span>, <span style="color:#c45aff">幻 Phantom</span>, <span style="color:#ffd34a">分 Splitting</span>. Tougher, but drop double souls.</div>
   <div><b>✦ Shiny monsters</b> glow in rare colors (Jade → Prism). Slay them to fill your Shiny Collection and unlock skins at 10, 50 and 100 (Prism only needs 5, 25 and 50).</div>
   <div><b>∞ Endless</b> — pick <b>∞ ENDLESS RUN</b> on the title screen, or beat the Akuma Shogun and choose <b>∞ DEEPER</b> to keep going. The three realms return darker and deadlier every floor, with bigger soul rewards. How deep can you go?</div>
+  <div><b>日 Daily Challenge</b> — one attempt per day on the same map as everyone else, with a special twist. Beat the Shogun for +500 bonus souls and keep your daily streak alive.</div>
   <div><b>Souls</b> are kept forever — spend them on new weapons and blessings.</div>
   <button class="b" id="helpBack" style="max-width:240px;margin:10px auto 0">BACK</button>
 </div></div>
@@ -466,6 +479,14 @@ body.kb .cbtn small{font-size:9px}
   <div id="tdReward" style="margin:10px 0;font-size:14px"></div>
   <div class="row"><button class="b big" id="tdRun">⚔ BEGIN RUN</button><button class="b" id="tdMenu">MENU</button></div>
   <button class="b sm" id="tdAgain" style="margin-top:6px">TRAIN AGAIN</button>
+</div></div>
+<div id="mDaily" class="menu dim hidden"><div class="panel" style="width:min(520px,96vw)">
+  <h2 style="color:#d0fff2;text-shadow:0 0 10px #3affd0,2px 2px 0 #000"><span style="font-family:'DotGothic16',serif">日替</span> DAILY CHALLENGE</h2>
+  <div id="dDate" style="text-align:center;font-family:'Silkscreen',monospace;font-size:12px;letter-spacing:2px;color:#3affd0;margin:-6px 0 6px"></div>
+  <div class="dMod"><div class="kan" id="dK"></div><div><div class="mn" id="dN"></div><div class="md" id="dD"></div></div></div>
+  <div class="dRules">Same map for everyone today · Medium difficulty · Your chosen weapon<br><b>One attempt per day</b> — falling or abandoning uses it up<br>Beat the Akuma Shogun for <b id="dBonus"></b></div>
+  <div id="dStatus"></div>
+  <div class="row" style="margin-top:6px"><button class="b" id="dBack">BACK</button><button class="b big" id="dGo" style="border-color:#3affd0;background:linear-gradient(#0f4a3c,#06201a);box-shadow:0 3px 0 #000,0 0 16px #3affd055,inset 0 1px 0 #7affdc">⚔ BEGIN</button></div>
 </div></div>
 <div id="mAch" class="menu dim hidden"><div class="panel" style="width:min(820px,98vw)">
   <h2>🏆 ACHIEVEMENTS</h2>
@@ -764,6 +785,7 @@ window.addEventListener('resize',resize);window.addEventListener('orientationcha
 /* ====================== FLOOR GEN ====================== */
 const key=(x,y)=>x+','+y;
 function genFloor(){
+  if(run.daily&&!run._seeding){const old=Math.random;Math.random=srand(dayNum('floor'+run.dailyDate+'#'+run.floor));run._seeding=true;try{return genFloor()}finally{Math.random=old;run._seeding=false}}
   let rooms;
   for(let tries=0;tries<300;tries++){
     rooms=new Map();
@@ -910,7 +932,37 @@ const DIFFS={
   hard:{id:'hard',n:'HARD',jp:'難',c:'#ff3a5a',hp:1.45,spd:1.15,atk:.75,boss:1.45,hearts:-1,souls:1.6,elite:2,shiny:1.5,extra:1,win:700,
     lines:['-1 starting heart','Enemies tougher, faster, more','Elites ×2, bosses +45% HP','Souls ×1.6 · Shinies ×1.5']},
 };
-function D(){return DIFFS[(run&&run.diff)||'medium']||DIFFS.medium}
+function D(){return(run&&run.dd)||DIFFS[(run&&run.diff)||'medium']||DIFFS.medium}
+/* ====================== DAILY CHALLENGE ====================== */
+const DAILY_BONUS=500;
+const DMODS=[
+  {id:'glass',k:'脆',n:'Glass Samurai',d:'Start with only 2 hearts · +50% damage',pl:p=>{p.maxHp=p.hp=2;p.dmgMul*=1.5}},
+  {id:'frenzy',k:'狂',n:'Frenzied Demons',d:'Enemies move 35% faster · Souls ×1.5',dd:{spd:1.35,souls:1.5}},
+  {id:'crowns',k:'王',n:'Night of Crowns',d:'Elite monsters ×3 · Souls ×1.5',dd:{elite:3,souls:1.5}},
+  {id:'fever',k:'輝',n:'Shiny Fever',d:'Shiny monsters appear 4× as often',dd:{shiny:4}},
+  {id:'lightning',k:'速',n:'Lightning Blade',d:'+35% attack speed · Enemies +40% HP',pl:p=>{p.atkSpd*=1.35},dd:{hp:1.4}},
+  {id:'spirit',k:'気',n:'Spirit Overflow',d:'Skill charges 3× faster · Enemies +20% HP',pl:p=>{p.kiGain*=3},dd:{hp:1.2}},
+  {id:'titans',k:'巨',n:"Titans' Wrath",d:'Bosses & mini-bosses +60% HP · Souls ×1.75',dd:{boss:1.6,souls:1.75}},
+  {id:'iron',k:'鉄',n:'Iron Will',d:'+2 max hearts · Enemies move 25% faster & attack more often',pl:p=>{p.maxHp+=2;p.hp=p.maxHp},dd:{spd:1.25,atk:.8}},
+];
+function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dayNum(k){let h=2166136261;for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function todayMod(){return DMODS[Math.floor(srand(dayNum('mod'+dayKey()))()*DMODS.length)]}
+function dailyToday(){return save.daily&&save.daily.date===dayKey()?save.daily:null}
+function makeDailyDiff(m){const b=DIFFS.medium,o=Object.assign({},b,{id:'daily',n:'DAILY',jp:'日',c:'#3affd0'});if(m.dd)for(const k in m.dd)o[k]=b[k]*m.dd[k];return o}
+function untilTomorrow(){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);const m=Math.max(0,Math.round((t-n)/60000));return Math.floor(m/60)+'h '+(m%60)+'m'}
+function renderDaily(){const m=todayMod(),d=dailyToday();
+  $('dDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();
+  $('dK').textContent=m.k;$('dN').textContent=m.n;$('dD').textContent=m.d;$('dBonus').textContent='+'+DAILY_BONUS+' bonus souls';
+  const st=(save.dailyStreak||0)>1?` · <span style="color:#ffd34a">🔥 ${save.dailyStreak}-day streak</span>`:'';
+  if(d){$('dStatus').innerHTML=(d.cleared?`<span style="color:#3aff9a">✔ CLEARED today!</span> Reached floor ${d.floor}.`:`Today's attempt: <span style="color:#ffd34a">ended on floor ${d.floor}</span>${d.live?' (in progress)':''}.`)+st+`<br><span style="color:#9d8cc4">New challenge in ${untilTomorrow()}</span>`;$('dGo').disabled=true;$('dGo').textContent='DONE TODAY'}
+  else{$('dStatus').innerHTML=(save.dailyBest?`<span style="color:#9d8cc4">Daily clears: ${save.dailyClears||0}</span>`:'<span style="color:#9d8cc4">Your first Daily Challenge awaits.</span>')+st;$('dGo').disabled=false;$('dGo').textContent='⚔ BEGIN'}}
+function dailyStart(){const k=dayKey(),y=new Date();y.setDate(y.getDate()-1);
+  save.dailyStreak=save.dailyLast===dayKey(y)?(save.dailyStreak||0)+1:1;save.dailyLast=k;
+  save.daily={date:k,floor:1,cleared:false,live:true};save.dailyBest=1;persist()}
+function dailyEnd(cleared){if(!run||!run.daily||!save.daily||save.daily.date!==run.dailyDate)return 0;const d=save.daily;d.floor=run.floor;d.live=false;
+  let bonus=0;if(cleared&&!d.cleared){d.cleared=true;save.dailyClears=(save.dailyClears||0)+1;bonus=DAILY_BONUS;save.souls+=bonus}persist();return bonus}
+function refreshDailyBtn(){$('bDaily').classList.toggle('new',!dailyToday())}
 function makePlayer(){
   const w=WEAPONS[save.weapon]||WEAPONS.moon,hp=Math.max(1,5+save.perm.hp+D().hearts);
   return{x:RPW/2,y:RPH/2+30,r:5,vx:0,vy:0,face:1,dx:1,dy:0,hp,maxHp:hp,wpn:w,dmgMul:1+.1*save.perm.dmg,atkSpd:1,spd:82,crit:.05,critMul:2,range:1,
@@ -918,16 +970,19 @@ function makePlayer(){
     atk:null,combo:-1,comboT:0,atkCd:0,buffer:false,flags:{},walkT:0,spin:0,spinTick:0,dash:null,shadowT:0,dead:false,trail:[],scarf:0}
 }
 function newRun(){hide('tut');tut=null;cmb.n=0;cmb.t=0;cmb.rank=-1;updCombo(true);
-  run={floor:1,kills:0,souls:0,soulFrac:0,time:0,relics:[],shinies:0,diff:DIFFS[save.diff]?save.diff:'medium',endless:endlessPick};
+  run={floor:1,kills:0,souls:0,soulFrac:0,time:0,relics:[],shinies:0,diff:DIFFS[save.diff]?save.diff:'medium',endless:endlessPick&&!dailyPick};
+  if(dailyPick){const m=todayMod();run.diff='medium';run.daily=true;run.dailyDate=dayKey();run.mod=m;run.dd=makeDailyDiff(m)}dailyPick=false;
   save.runs++;persist();
-  player=makePlayer();genFloor();enterRoom(run.start,null);
+  player=makePlayer();if(run.mod&&run.mod.pl)run.mod.pl(player);genFloor();enterRoom(run.start,null);
   state='play';showHud(true);updHud(true);
   banner(run.endless?'∞ FLOOR 1':'FLOOR 1',THEMES[0].name,run.endless?'#c45aff':'#7f8cff');
+  if(run.daily)setTimeout(()=>{banner('DAILY CHALLENGE',run.mod.k+' '+run.mod.n+' — '+run.mod.d,'#3affd0')},2800);
   if(run.endless)setTimeout(()=>toast('∞ ENDLESS RUN — no end at the Shogun. The realms loop deeper and deadlier. How far can you go?',4),2700);
   if(!save.helped){save.helped=true;persist();setTimeout(()=>toast(save.controls==='keyboard'?`WASD: move · Left Click: slash (hold to combo, aims at cursor) · ${keyName(save.binds.dodge[0])}: dodge · ${keyName(save.binds.skill[0])}: skill · ${keyName(save.binds.pause[0])}: pause`:'Left side: move · 斬 slash (hold to combo) · 避 dodge · 技 skill when charged',6),2600)}
 }
 function nextFloor(){
   run.floor++;if(run.floor>save.best){save.best=run.floor;persist()}
+  if(run.daily&&save.daily&&save.daily.date===run.dailyDate){save.daily.floor=run.floor;persist()}
   if(run.endless){const rec=run.floor>(save.bestDepth||0);if(rec){save.bestDepth=run.floor;persist()}if(run.floor>=5)ach('endless5');if(run.floor>=10)ach('endless10');
     if(run.floor>3)setTimeout(()=>toast((rec&&run.floor>4?'✦ NEW DEPTH RECORD! ':'')+'Endless depth '+run.floor+' — enemies and bosses grow stronger.',3),2700)}
   pillarCache={};genFloor();enterRoom(run.start,null);
@@ -1982,10 +2037,10 @@ function drawMinimap(){
 
 /* ====================== MENUS ====================== */
 function show(id){$(id).classList.remove('hidden')}function hide(id){$(id).classList.add('hidden')}
-function hideMenus(){['mMain','mArmory','mShrine','mHelp','mPause','mChoice','mOver','mColl','mAdmin','mShop','mSettings','mDiff','mTutDone','mAch','mSave'].forEach(hide)}
+function hideMenus(){['mMain','mArmory','mShrine','mHelp','mPause','mChoice','mOver','mColl','mAdmin','mShop','mSettings','mDiff','mTutDone','mAch','mSave','mDaily'].forEach(hide)}
 function bind(id,fn){$(id).addEventListener('click',e=>{audioInit();sfx.ui();fn(e)})}
 function goMenu(){hideMenus();hide('tut');showHud(false);state='menu';releaseAll();$('bossBar').classList.add('hidden');$('lowHp').classList.add('hidden');menuScene();show('mMain');refreshMain()}
-function refreshMain(){$('mStats').innerHTML=`<span class="soulTxt">◆ ${save.souls} souls</span><br>Best floor: ${save.best||0}${save.bestDepth?` · <span style="color:#c47bff">∞ Deepest: ${save.bestDepth}</span>`:''} · Runs: ${save.runs} · Wins: ${save.wins} (<span style="color:#3aff9a">${(save.winsBy||{}).easy||0}</span>/<span style="color:#ffd34a">${(save.winsBy||{}).medium||0}</span>/<span style="color:#ff3a5a">${(save.winsBy||{}).hard||0}</span>) · Best combo: ${save.bestCombo||0}<br>Weapon: ${WEAPONS[save.weapon].name} · Skin: ${skinById(save.skin).n}<br><span style="color:#ffd34a">🏆 ${ACH.filter(a=>save.ach[a.id]).length}/${ACH.length} achievements · ✦ ${RARITY.reduce((a,R)=>a+(save.shiny[R.id]||0),0)} shinies · ${SKINS.filter(skinUnlocked).length}/${SKINS.length} skins</span>`;$('pSound').textContent='SOUND: '+(save.sfx?'ON':'OFF')}
+function refreshMain(){refreshDailyBtn();$('mStats').innerHTML=`<span class="soulTxt">◆ ${save.souls} souls</span><br>Best floor: ${save.best||0}${save.bestDepth?` · <span style="color:#c47bff">∞ Deepest: ${save.bestDepth}</span>`:''} · Runs: ${save.runs} · Wins: ${save.wins} (<span style="color:#3aff9a">${(save.winsBy||{}).easy||0}</span>/<span style="color:#ffd34a">${(save.winsBy||{}).medium||0}</span>/<span style="color:#ff3a5a">${(save.winsBy||{}).hard||0}</span>) · Best combo: ${save.bestCombo||0}<br>Weapon: ${WEAPONS[save.weapon].name} · Skin: ${skinById(save.skin).n}<br><span style="color:#ffd34a">🏆 ${ACH.filter(a=>save.ach[a.id]).length}/${ACH.length} achievements · ✦ ${RARITY.reduce((a,R)=>a+(save.shiny[R.id]||0),0)} shinies · ${SKINS.filter(skinUnlocked).length}/${SKINS.length} skins</span>`;$('pSound').textContent='SOUND: '+(save.sfx?'ON':'OFF')}
 function menuScene(){
   run={floor:1+(save.best>1?Math.min(2,save.best-1):0),kills:0,souls:0,soulFrac:0,time:0,relics:[]};player=makePlayer();
   const r={gx:0,gy:0,type:'start',nb:{},seed:12345,visited:true};run.rooms=new Map([['0,0',r]]);
@@ -2006,14 +2061,15 @@ function resumeGame(){hide('mPause');state='play';last=performance.now()}
 function deeperBtn(on){$('oDeeper').classList.toggle('hidden',!on);$('oDeeperTxt').classList.toggle('hidden',!on)}
 function goDeeper(){if(!run||state!=='over')return;hideMenus();deeperBtn(false);run.endless=true;const p=player;p.hp=p.maxHp;p.inv=1.5;
   state='play';showHud(true);const f=$('fade');f.style.opacity=1;setTimeout(()=>{nextFloor();f.style.opacity=0},300)}
-function gameOver(){sting(false);state='over';releaseAll();persist();showHud(false);$('lowHp').classList.add('hidden');deeperBtn(false);
+function gameOver(){sting(false);state='over';releaseAll();dailyEnd(false);persist();showHud(false);$('lowHp').classList.add('hidden');deeperBtn(false);
   $('overTitle').textContent='YOU HAVE FALLEN';$('overTitle').style.color='#ff6a8a';
   const dh=run.endless?`<div style="color:#c47bff">∞ Endless depth reached: <em>${run.floor}</em>${run.floor>=(save.bestDepth||0)?' · <span style="color:#ffd34a">NEW RECORD!</span>':' · Record: '+save.bestDepth}</div>`:'';
-  $('overStats').innerHTML=dh+statsHtml();show('mOver')}
-function victory(){sting(true);ach('win');if(run.diff==='hard')ach('win_hard');if(run.time<900)ach('speed');save.st.wonWith=save.st.wonWith||{};save.st.wonWith[save.weapon]=1;if(Object.keys(save.st.wonWith).length>=4)ach('weaponmaster');state='over';releaseAll();save.wins++;save.winsBy=save.winsBy||{};save.winsBy[run.diff]=(save.winsBy[run.diff]||0)+1;const bonus=D().win;save.souls+=bonus;persist();showHud(false);
+  const dl=run.daily?`<div style="color:#3affd0">日 Daily · ${run.mod.n}: fell on floor ${run.floor}. Come back tomorrow for a new challenge!</div>`:'';
+  $('overStats').innerHTML=dh+dl+statsHtml();$('oRetry').classList.toggle('hidden',!!run.daily);show('mOver')}
+function victory(){sting(true);ach('win');if(run.diff==='hard')ach('win_hard');if(run.time<900)ach('speed');save.st.wonWith=save.st.wonWith||{};save.st.wonWith[save.weapon]=1;if(Object.keys(save.st.wonWith).length>=4)ach('weaponmaster');state='over';releaseAll();save.wins++;save.winsBy=save.winsBy||{};save.winsBy[run.diff]=(save.winsBy[run.diff]||0)+1;const bonus=D().win;save.souls+=bonus;const dBonus=dailyEnd(true);persist();showHud(false);
   $('overTitle').textContent='THE ABYSS IS SEALED';$('overTitle').style.color='#ffd34a';
-  $('overStats').innerHTML=`<div style="color:#ffd34a">The Akuma Shogun falls on <span style="color:${D().c}">${D().n}</span>. The Abyss is sealed.</div>`+statsHtml()+`<div>Victory bonus: <em>+${bonus} souls</em></div>`;deeperBtn(true);show('mOver');sfx.relic()}
-function statsHtml(){const m=Math.floor(run.time/60),s=Math.floor(run.time%60);return`Difficulty: <em style="color:${D().c}">${D().jp} ${D().n}</em><br>Floor reached: <em>${run.floor}${run.endless?' ∞':''}</em><br>Demons slain: <em>${run.kills}</em><br>Souls gathered: <em>${run.souls}</em><br>Shinies collected: <em style="color:#ffd34a">✦ ${run.shinies||0}</em><br>Mini-bosses slain: <em>${run.minis||0}</em> · Elites: <em>${run.elites||0}</em><br>Best combo: <em>${run.maxCombo||0}</em> · Perfect dodges: <em>${run.perfects||0}</em><br>Time: <em>${m}:${String(s).padStart(2,'0')}</em><br>Total souls: <span class="soulTxt">${save.souls}</span>`}
+  $('overStats').innerHTML=`<div style="color:#ffd34a">The Akuma Shogun falls on <span style="color:${D().c}">${D().n}</span>. The Abyss is sealed.</div>`+statsHtml()+`<div>Victory bonus: <em>+${bonus} souls</em></div>`+(dBonus?`<div style="color:#3affd0">日 Daily Challenge cleared: <em>+${dBonus} souls</em></div>`:'');deeperBtn(true);$('oRetry').classList.toggle('hidden',!!run.daily);show('mOver');sfx.relic()}
+function statsHtml(){const m=Math.floor(run.time/60),s=Math.floor(run.time%60);return`Difficulty: <em style="color:${D().c}">${D().jp} ${D().n}</em>${run.mod?` · <em style="color:#3affd0">${run.mod.k} ${run.mod.n}</em>`:''}<br>Floor reached: <em>${run.floor}${run.endless?' ∞':''}</em><br>Demons slain: <em>${run.kills}</em><br>Souls gathered: <em>${run.souls}</em><br>Shinies collected: <em style="color:#ffd34a">✦ ${run.shinies||0}</em><br>Mini-bosses slain: <em>${run.minis||0}</em> · Elites: <em>${run.elites||0}</em><br>Best combo: <em>${run.maxCombo||0}</em> · Perfect dodges: <em>${run.perfects||0}</em><br>Time: <em>${m}:${String(s).padStart(2,'0')}</em><br>Total souls: <span class="soulTxt">${save.souls}</span>`}
 
 function weaponIcon(k){const S=64,c=mk(S,S),x=c.getContext('2d');const w=WEAPONS[k];
   const g=x.createRadialGradient(S/2,S/2,2,S/2,S/2,S/2);g.addColorStop(0,w.glow+'66');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,S,S);
@@ -2045,10 +2101,13 @@ function renderDiff(){$('diffTut').classList.toggle('hidden',!!save.tutorialDone
     const w=(save.winsBy||{})[k]||0;
     c.innerHTML=`<div class="dk">${d.jp}</div><div class="nm" style="color:${d.c}">${d.n}</div><ul>${d.lines.map(l=>`<li>${l}</li>`).join('')}</ul><div class="dw">${w?'🏆 Won ×'+w:'Not beaten yet'}</div>`;
     c.addEventListener('click',()=>{sfx.ui();save.diff=k;persist();renderDiff()});box.appendChild(c)}}
-let endlessPick=false;
-function openDiff(endless){endlessPick=endless;hide('mMain');if(!DIFFS[save.diff])save.diff='medium';renderDiff();
+let endlessPick=false,dailyPick=false;
+function openDiff(endless){endlessPick=endless;dailyPick=false;hide('mMain');if(!DIFFS[save.diff])save.diff='medium';renderDiff();
   $('diffTitle').innerHTML=endless?'<span style="color:#c47bff">∞ ENDLESS</span> · CHOOSE DIFFICULTY':'CHOOSE DIFFICULTY';show('mDiff')}
 bind('bPlay',()=>openDiff(false));
+bind('bDaily',()=>{hide('mMain');renderDaily();show('mDaily')});
+bind('dBack',()=>{hide('mDaily');show('mMain');refreshMain()});
+bind('dGo',()=>{if(dailyToday())return;hide('mDaily');endlessPick=false;dailyPick=true;dailyStart();startGame()});
 bind('bEndless',()=>openDiff(true));
 bind('diffBack',()=>{hide('mDiff');show('mMain');refreshMain()});
 bind('diffGo',()=>{hide('mDiff');startGame()});
@@ -2102,7 +2161,7 @@ const ADMIN={
   boss(){hide('mAdmin');state='play';__CR.go('boss');resumeGame();persist()},
   mini(){hide('mAdmin');state='play';const r=[...run.rooms.values()].find(r=>r.type==='mini'&&!r.cleared)||[...run.rooms.values()].find(r=>r.type==='mini');if(r)__CR.goRoom(r);resumeGame();persist()},
   shop(){hide('mAdmin');state='play';__CR.go('shop');resumeGame();persist()},
-  f1(){ADMIN._floor(1)},f2(){ADMIN._floor(2)},f3(){ADMIN._floor(3)},f6(){run.endless=true;ADMIN._floor(6)},
+  f1(){ADMIN._floor(1)},f2(){ADMIN._floor(2)},f3(){ADMIN._floor(3)},daily0(){delete save.daily;persist();adminDone('Daily challenge reset')},f6(){run.endless=true;ADMIN._floor(6)},
   _floor(n){hide('mAdmin');state='play';$('bossBar').classList.add('hidden');run.floor=n-1;nextFloor();resumeGame();persist()},
   relics(){for(const r of RELICS.concat(CURSED))if(!run.relics.includes(r.id)){r.ap(player);run.relics.push(r.id)}updHud(true);adminResume('All relics granted')},
   relic(){const id=$('aRelic').value,r=RELICS.concat(CURSED).find(q=>q.id===id);hide('mAdmin');resumeGame();grantRelic(r)},
@@ -2210,8 +2269,8 @@ bind('setVib',()=>{save.vib=save.vib===false;persist();applyControls();vib(40)})
 bind('pCtrl',()=>{save.controls=save.controls==='keyboard'?'mobile':'keyboard';persist();applyControls()});
 applyControls();
 bind('pResume',resumeGame);bind('pSound',()=>{save.sfx=!save.sfx;persist();$('pSound').textContent='SOUND: '+(save.sfx?'ON':'OFF')});
-bind('pQuit',()=>{persist();goMenu()});
-bind('oRetry',()=>{hideMenus();deeperBtn(false);startGame()});bind('oDeeper',goDeeper);bind('oMenu',()=>{deeperBtn(false);goMenu()});
+bind('pQuit',()=>{dailyEnd(false);persist();goMenu()});
+bind('oRetry',()=>{hideMenus();deeperBtn(false);if(run&&run.daily){goMenu();return}startGame()});bind('oDeeper',goDeeper);bind('oMenu',()=>{deeperBtn(false);$('oRetry').classList.remove('hidden');goMenu()});
 $('pauseBtn').addEventListener('click',()=>{audioInit();pauseGame()});
 $('pauseBtn').addEventListener('touchstart',e=>{e.stopPropagation()},{passive:true});
 

@@ -1,5 +1,5 @@
 // Offline support: cache the game and its fonts so it plays without internet.
-const CACHE = 'abyss-v8';
+const CACHE = 'abyss-v9';
 const CORE = ['./', './index.html', './app.webmanifest', './icons/abyss-180.png', './icons/abyss-192.png', './icons/abyss-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
